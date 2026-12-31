@@ -159,12 +159,14 @@ function Anuncio() {
 }
 
 function Pronto({ video: { url, arq }, deNovo }) {
-  const [quer, setQuer] = useState(false);
+  const [quer, setQuer] = useState(false), envia = navigator.canShare?.({ files: [arq] });
   return <section id="pronto">
     <figure><video src={url} controls playsInline loop muted autoPlay /></figure>
     <div>
       <h2 tabIndex={-1}>Seu vídeo está pronto</h2>
-      {navigator.canShare?.({ files: [arq] }) && <button className="cta" onClick={() => navigator.share({ files: [arq] }).then(() => contar('compartilhou')).catch(() => {})}>Compartilhar</button>}
+      {/* Site não abre o editor do Instagram: quem abre é a folha de compartilhar do celular. Só o arquivo, sem texto, senão o Instagram some da lista. */}
+      {envia && <button className="cta" onClick={() => navigator.share({ files: [arq] }).then(() => contar('compartilhou')).catch(() => {})}>Postar no Instagram ou enviar</button>}
+      <p>{envia ? 'Escolha o Instagram na lista e depois Story ou Reels. WhatsApp e outros apps também aparecem ali.' : 'Para postar no Instagram, baixe o vídeo e abra no celular: ele já está no formato de Story e Reels.'}</p>
       <a className="cta sec" id="baixar" href={url} download={arq.name} onClick={() => contar('baixou')}>Baixar MP4</a>
       <button className="leve" onClick={() => { contar('quer-sem-marca'); setQuer(true); }}>Quero sem a marca do site</button>
       <p role="status">{quer && 'Ainda não temos essa versão. Seu clique ajuda a decidir se ela vai existir.'}</p>
