@@ -14,7 +14,8 @@ export function criarCena(r, { cidades = [], fuso, esconderCasa = true, titulo, 
   const { casa } = r, pk = porKm(casa[0]);
   // Privacidade: perto de casa, as linhas terminam num ponto arredondado (~4 km), nunca na porta.
   const disf = casa.map(v => Math.round(v / .04) * .04);
-  const u = p => merc(esconderCasa && km(p, casa) < 3 ? disf : p), CU = merc(esconderCasa ? disf : casa);
+  // O raio é medido do ponto disfarçado: medido da casa, as pontas formariam um círculo com ela no centro.
+  const u = p => merc(esconderCasa && km(p, disf) < 6 ? disf : p), CU = merc(esconderCasa ? disf : casa);
   const ordem = [...r.viagens].sort((a, b) => b.longe - a.longe);
   let grandes = ordem.filter(v => v.longe >= 40).slice(0, 14);
   if (!grandes.length) grandes = ordem.slice(0, 8);

@@ -3,21 +3,19 @@ const ZMAX = 8, T = 256;
 const nova = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
 export class Mapa {
-  blocos = new Map(); fonte = 0; falhas = 0; tmp = nova(1, 1);
+  blocos = new Map(); falhas = 0; tmp = nova(1, 1);
   nivel(W, larg) { return Math.max(1, Math.min(ZMAX, Math.ceil(Math.log2(W / (T * larg)) - .25))); }
   janela(cx, cy, larg, W, H) {
     const z = this.nivel(W, larg), n = 2 ** z, alt = larg * H / W;
     return { z, n, x0: Math.floor((cx - larg / 2) * n), x1: Math.floor((cx + larg / 2) * n), y0: Math.max(0, Math.floor((cy - alt / 2) * n)), y1: Math.min(n - 1, Math.floor((cy + alt / 2) * n)) };
   }
   async #baixar(z, x, y) {
-    for (let i = this.fonte; i < CONFIG.mapas.length; i++) {
+    for (let i = 0; i < 2; i++) { // uma segunda chance, para rede ruim de celular
       try {
-        const r = await fetch(CONFIG.mapas[i].replace('{z}', z).replace('{x}', x).replace('{y}', y));
+        const r = await fetch(CONFIG.mapa.replace('{z}', z).replace('{x}', x).replace('{y}', y));
         if (!r.ok) throw 0;
-        const b = await createImageBitmap(await r.blob());
-        if (i > this.fonte) this.fonte = i; // não insiste numa fonte que está fora do ar
-        return b;
-      } catch { /* próxima fonte */ }
+        return await createImageBitmap(await r.blob());
+      } catch { /* tenta de novo */ }
     }
     return null;
   }

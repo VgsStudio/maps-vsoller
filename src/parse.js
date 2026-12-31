@@ -9,10 +9,13 @@ export class ArquivoInvalido extends Error {}
 const coord = s => {
   if (!s) return null;
   if (typeof s === 'object') s = s.latLng ?? '';
-  const m = String(s).match(/(-?\d+(?:\.\d+)?)°?\s*,\s*(-?\d+(?:\.\d+)?)/);
+  const m = String(s).slice(0, 80).match(/(-?\d+(?:\.\d+)?)°?\s*,\s*(-?\d+(?:\.\d+)?)/);
   return m && Math.abs(m[1]) <= 90 && Math.abs(m[2]) <= 180 ? [+m[1], +m[2]] : null;
 };
-const e7 = o => (o?.latitudeE7 != null ? [o.latitudeE7 / 1e7, o.longitudeE7 / 1e7] : o?.latE7 != null ? [o.latE7 / 1e7, o.lngE7 / 1e7] : null);
+const e7 = o => {
+  const a = (o?.latitudeE7 ?? o?.latE7) / 1e7, b = (o?.longitudeE7 ?? o?.lngE7) / 1e7;
+  return Math.abs(a) <= 90 && Math.abs(b) <= 180 ? [a, b] : null; // fora da faixa, o laço de blocos do mapa não terminaria
+};
 
 export function ler(dados) {
   const pontos = [], visitas = [], fusos = [];

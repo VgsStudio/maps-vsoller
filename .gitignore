@@ -5,6 +5,7 @@ dist
 # nunca commitar histórico de localização de ninguém
 *Timeline*.json
 location-history*.json
+Linha*.json
 *.mp4
 infra/node_modules
 infra/cdk.out

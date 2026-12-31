@@ -8,8 +8,8 @@ const GUIA = {
   ios: { nome: 'iPhone', nota: 'Tudo dentro do app Google Maps.', p: [
     ['Toque na sua foto', 'No Google Maps, no canto de cima.', <u className="mapa"><s /></u>],
     ['Configurações', 'Fica no menu que abriu.', linhas(4, 'Configurações', 1)],
-    ['Conteúdo pessoal', 'Na parte “Configurações da conta”.', linhas(1, 'Conteúdo pessoal', 4, 'Configurações da conta')],
-    ['Exportar dados da Linha do Tempo', 'Role até “Configurações de localização”.', linhas(2, 'Exportar dados da Linha do Tempo', 2, 'Configurações de localização')],
+    ['Localização e privacidade', 'Com o app em inglês, “Location & privacy”. Se não aparecer, tente “Conteúdo pessoal”.', linhas(2, 'Localização e privacidade', 3, 'Configurações')],
+    ['Exportar dados da Linha do Tempo', 'Role até a parte “Linha do Tempo”.', linhas(1, 'Exportar dados da Linha do Tempo', 2, 'Linha do Tempo')],
     ['Salvar em Arquivos', 'Escolha uma pasta fácil de achar e toque em Salvar.', linhas(2, 'Salvar em Arquivos', 1, 'location-history.json')],
     ['Volte e escolha o arquivo', 'Ele se chama location-history.json.', volta]] },
   android: { nome: 'Android', nota: 'No Android fica nas Configurações do celular, não no Google Maps.', p: [

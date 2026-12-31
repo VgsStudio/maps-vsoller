@@ -12,6 +12,7 @@ for (const [nome, d] of [['iPhone', ios], ['Takeout antigo', antigo]]) test(`${n
 });
 test('Android: exemplo inteiro', () => { const d = ler(exemplo()), r = montar(d, 2026); assert.equal(anos(d)[0].ano, 2026); assert.equal(r.viagens.filter(v => v.longe > 40).length, 10); });
 test('arquivos errados', () => { assert.throws(() => ler({ oi: 1 }), ArquivoInvalido); assert.throws(() => ler([]), ArquivoInvalido); });
+test('coordenada absurda é recusada, não trava', () => { const d = structuredClone(antigo); d.timelineObjects[1].activitySegment.endLocation = { latE7: 1, lngE7: 1e30 }; d.timelineObjects.push({ placeVisit: { location: { latE7: 'x' }, duration: { startTimestamp: h(1), endTimestamp: h(2) } } }); const r = ler(d); for (const x of [...r.pontos, ...r.visitas]) assert.ok(Math.abs(x.p[1]) <= 180); });
 test('ponto falso de GPS some', () => { const d = structuredClone(ios); d[1].timelinePath.splice(1, 0, { point: 'geo:-23.0,-46.0', durationMinutesOffsetFromStartTime: '1' }, { point: `geo:${C}`, durationMinutesOffsetFromStartTime: '2' }); assert.ok(montar(ler(d), 2026).km < 125); });
 test('nomes de cidade fazem sentido', () => {
   const C = JSON.parse(readFileSync('public/cidades.json')), n = (p, o) => cidadePerto(p, C, o)?.nome;

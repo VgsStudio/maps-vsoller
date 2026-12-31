@@ -25,11 +25,11 @@ Site estático em português do Brasil. Leia o README primeiro. React + Vite. A 
 
 ## Estado
 Funciona de ponta a ponta no Chromium (arquivo real de iPhone, MP4 H.264 1080x1920).
-**Não testado:** Safari no iPhone, Android real, arquivo real de Android, URL da NASA (GIBS), botão `comgooglemaps://`.
+**Não testado:** Safari no iPhone, Android real, arquivo real de Android, botão `comgooglemaps://`.
 
 ## Próximos passos, em ordem
 1. Testar em iPhone e Android reais e corrigir o que quebrar.
-2. Enviar os blocos do mapa para o bucket (README).
+2. (feito) Blocos do mapa no bucket.
 3. Ligar a contagem de eventos: visitas, arquivo-ok, arquivo-erro, pronto, quer-sem-marca.
 4. Conferir o guia visual de exportação em aparelhos reais e, se der, trocar os desenhos por gravações de tela. É onde mais gente vai desistir.
 5. Colocar o link de afiliado em `CONFIG.anuncio`.

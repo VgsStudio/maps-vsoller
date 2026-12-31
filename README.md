@@ -24,7 +24,7 @@ Não há backend. O histórico não é enviado.
 
 ## Ajustes rápidos
 
-`src/config.js`: endereço no vídeo, título, anúncio da espera, contagem de eventos e fontes de mapa.
+`src/config.js`: endereço no vídeo, título, anúncio da espera, contagem de eventos e endereço do mapa.
 O anúncio fica escondido em produção enquanto `anuncio.url` estiver vazio.
 
 ## Publicar
@@ -46,7 +46,7 @@ Na primeira vez, crie as variáveis do repositório com as saídas do deploy:
 
 ### Blocos do mapa
 
-O site procura o mapa em `/tiles` e, se não achar, usa a NASA e depois o GitHub. O GitHub não serve para tráfego alto, então envie os blocos antes de divulgar (`TilesBucketName` aparece no fim do deploy):
+O mapa vem só de `/tiles`, no bucket `TilesBucketName`. Já foram enviados (87.381 blocos, 399 MB). Para refazer:
 
     git clone --depth 1 https://github.com/freetiler/nasa-bluemarble
     aws s3 sync nasa-bluemarble/tiles s3://BUCKET/tiles --content-type image/jpeg --cache-control "public,max-age=31536000,immutable"

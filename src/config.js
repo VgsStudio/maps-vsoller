@@ -6,10 +6,6 @@ export const CONFIG = {
   anuncio: { url: '', titulo: '', texto: '' },
   // Endereço que recebe contagens anônimas (POST, só o nome do evento). Vazio = não envia nada.
   metricas: import.meta.env?.VITE_METRICAS_URL ?? '',
-  // Fontes de mapa, tentadas em ordem. Para produção, copie os blocos para o seu bucket e ponha primeiro.
-  mapas: [
-    ...(import.meta.env?.VITE_MAPA_URL ? [import.meta.env.VITE_MAPA_URL] : []),
-    'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg',
-    'https://raw.githubusercontent.com/freetiler/nasa-bluemarble/main/tiles/{z}/{x}/{y}.jpeg',
-  ],
+  // Só do nosso domínio: um servidor de fora saberia a região exibida e o IP de quem usa.
+  mapa: '/tiles/{z}/{x}/{y}.jpeg',
 };

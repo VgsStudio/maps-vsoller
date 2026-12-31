@@ -76,7 +76,7 @@ export function App() {
     </main>
     <footer>
       <p>Código aberto: <a href={REPO}>{REPO.replace('https://', '')}</a></p>
-      <p><b>Privacidade:</b> o arquivo é lido e o vídeo é montado no seu navegador. O site só baixa imagens de mapa, o que revela ao servidor de mapas a região exibida, não o seu trajeto.</p>
+      <p><b>Privacidade:</b> o arquivo é lido e o vídeo é montado no seu navegador. O site só baixa imagens de mapa, do próprio endereço, o que mostra a região exibida, não o seu trajeto.</p>
       <p>Imagens: NASA Blue Marble. Cidades: GeoNames (CC BY 4.0). Sem vínculo com o Google.</p>
     </footer>
   </>;
