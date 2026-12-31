@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+# nunca commitar histórico de localização de ninguém
+*Timeline*.json
+location-history*.json
+*.mp4
+infra/node_modules
+infra/cdk.out
+infra/cdk.context.json

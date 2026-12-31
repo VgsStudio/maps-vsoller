@@ -1,0 +1,61 @@
+name: Deploy maps.vsoller.com.br
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Actions presas pelo commit: uma tag pode ser trocada, um commit não.
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 3
+
+  # Separado do npm: nenhuma dependência roda onde existe acesso à AWS.
+  publicar:
+    needs: montar
+    # Sem a variável (primeiro push), só testa e monta.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    concurrency:
+      group: deploy-maps
+      cancel-in-progress: false
+    env:
+      BUCKET: ${{ vars.SITE_BUCKET }}
+      DISTRIBUICAO: ${{ vars.DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: dist
+          path: dist
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+      # Os arquivos novos entram antes do index.html, e os velhos saem por último: ninguém pega o site pela metade.
+      - run: |
+          test -s dist/index.html
+          aws s3 sync dist/assets "s3://$BUCKET/assets" --cache-control "public,max-age=31536000,immutable"
+          aws s3 sync dist "s3://$BUCKET" --exclude "assets/*" --cache-control "public,max-age=300"
+          aws s3 sync dist "s3://$BUCKET" --delete --size-only
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUICAO" --paths "/*" --query Invalidation.Status
